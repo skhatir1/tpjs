@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Introduction à JSX</title>
+  
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+
+  <style>
+    .fruit{
+        color: green; 
+        font-weight: bold
+    }
+
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+
+
+    {/*EX2*/}
+    const fruits = ["Pomme", "Banane", "Orange", "Mangue","kiwi","ananas"];
+    const liste = <ul className="fruit">
+        {
+            fruits.map((element)=><li>{element}</li>)
+        }
+    </ul>
+    const root1 = ReactDOM.createRoot(document.getElementById("root"));
+    root1.render(liste);
+
+ 
+  </script>
+</body>
+</html>

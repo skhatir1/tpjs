@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <title>Traveaux pratique JSX</title>
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+
+    <style>
+      .apropos{
+        background-color:#f9f9f9;
+        padding:15px;
+        border-radius:8px
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+
+        {/*EX9*/}
+        const liste1=["Hobbies","competences","passions"];
+        const APropos=function(){
+        return(
+        <section className="apropos">
+        <h2>"À propos de moi"</h2>
+        <p>Bonjour, je m'appelle sara khatir, j'ai 21 ans .</p>
+            <ul>
+            {
+                liste1.map((element,index)=><li key={index}>{element}</li>
+            )
+            }
+            </ul>
+        </section>)
+        }
+        const root9 = ReactDOM.createRoot(document.getElementById("root"));
+        root9.render(<APropos/>)
+
+    </script>
+  </body>
+</html>
+
+
+

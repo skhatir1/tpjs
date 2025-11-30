@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Introduction à JSX</title>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+  <style>
+
+    .image-card{
+        border: 2px solid #ccc; 
+        padding: 10px; 
+        margin: 10px; 
+        border-radius: 10px;}
+
+    
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+
+    {/*EX5*/}
+    const image =<div className="image-card">
+                    <h1>titre d'image</h1>
+                    <img src="img.png"  alt="js" style={{ width: "200px", borderRadius: "10px" }} />
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Soluta, dolor.</p>
+
+                </div>
+    const root5 = ReactDOM.createRoot(document.getElementById("root"));
+    root5.render(image);
+
+
+  </script>
+</body>
+</html>

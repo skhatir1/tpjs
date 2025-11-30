@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Introduction à JSX</title>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+  <style>
+    .fruit{
+        color: green; 
+        font-weight: bold
+    }
+    .image-card{
+        border: 2px solid #ccc; 
+        padding: 10px; 
+        margin: 10px; 
+        border-radius: 10px;}
+    .highligh{
+        color: red;
+        font-weight: bold;
+        font-size: 16px;
+    }
+    .message {
+        color: blue; 
+        font-size: 18px;
+    }
+    
+    
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+
+    {/*EX7*/}
+    const tableau = ["Rouge", "Vert", "Bleu", "Jaune"];
+    function ListeCouleurs() {
+    return (
+        <ul>
+            {tableau.map((element, index) => (
+                <li key={index} style={{ color: element.toLowerCase() }}>
+                    {element}
+                </li>
+            ))}
+        </ul>
+    );
+    }
+    const root7 = ReactDOM.createRoot(document.getElementById("root"));
+    root7.render(<ListeCouleurs />);
+
+  </script>
+</body>
+</html>

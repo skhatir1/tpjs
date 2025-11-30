@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Introduction à JSX</title>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+
+  <style>
+    .highligh{
+        color: red;
+        font-weight: bold;
+        font-size: 16px;
+    }
+    
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+
+    {/*EX3*/}
+    const div=  <div style={{backgroundColor: "#f0f8ff", padding: "20px", borderRadius: "8px"}}>
+                    <p className="highligh"> Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                        Illum animi aspernatur quo ea inventore praesentium 
+                        quasi perspiciatis ex blanditiis neque!
+                    </p>
+                </div>
+    const root3 = ReactDOM.createRoot(document.getElementById("root"));
+    root3.render(div);
+
+  </script>
+</body>
+</html>

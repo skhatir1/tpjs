@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Introduction à JSX</title>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+  <style>
+    .fruit{
+        color: green; 
+        font-weight: bold
+    }
+    .image-card{
+        border: 2px solid #ccc; 
+        padding: 10px; 
+        margin: 10px; 
+        border-radius: 10px;}
+    .highligh{
+        color: red;
+        font-weight: bold;
+        font-size: 16px;
+    }
+    .message {
+        color: blue; 
+        font-size: 18px;
+    }
+    
+    
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    {/*EX1*/}
+    const element =<div>
+                        <h1 style={{ color: "blue" }}>Bienvenue dans React</h1>
+                        <h2 style={{ color: "darkgreen" }}>Introduction au JSX</h2>
+                        <h3 style={{ color: "purple" }}>Exemples pratiques</h3>
+                        <p style={{ color: "gray" }}>
+                            Ce paragraphe explique le fonctionnement de JSX et ses avantages.
+                        </p>
+                    </div>
+    /*const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(element);*/
+
+    {/*EX2*/}
+    const fruits = ["Pomme", "Banane", "Orange", "Mangue"];
+    const liste = <ul className="fruit">
+        {
+            fruits.map((element)=><li>{element}</li>)
+        }
+    </ul>
+    /*const root1 = ReactDOM.createRoot(document.getElementById("root"));
+    root1.render(liste);*/
+
+    {/*EX3*/}
+    const div=  <div style={{backgroundColor: "#f0f8ff", padding: "20px", borderRadius: "8px"}}>
+                    <p className="highligh"> Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                        Illum animi aspernatur quo ea inventore praesentium 
+                        quasi perspiciatis ex blanditiis neque!
+                    </p>
+                </div>
+    /*const root3 = ReactDOM.createRoot(document.getElementById("root"));
+    root3.render(div);*/
+
+    {/*EX4*/}
+    const  estConnecte= true;
+    const val = <div className={estConnecte? "Bienvenue, utilisateur ":"Veuillez vous connecter pour accéder au contenu."}>
+                    {estConnecte? <h1 style={{color:"green"}}>Bienvenue, utilisateur </h1>:<h1 style={{color:"gray"}}>Veuillez vous connecter pour accéder au contenu.</h1>}
+                </div>
+    /*const root4 = ReactDOM.createRoot(document.getElementById("root"));
+    root4.render(val);*/
+
+    {/*EX5*/}
+    const image =<div>
+                    <h1>photo de js</h1>
+                    <img src="img.png"  alt="js" style={{ width: "200px", borderRadius: "10px" }} className="image-card"/>
+                    <p>image js </p>
+
+                </div>
+    /*const root5 = ReactDOM.createRoot(document.getElementById("root"));
+    root5.render(image);*/
+
+    {/*EX6*/}
+    function Messagestatique() {
+    return (
+        <div className="message">
+        <p>Bienvenue sur notre site !</p>
+        </div>
+    );
+    }
+
+    /*const root6 = ReactDOM.createRoot(document.getElementById("root"));
+    root6.render(<Messagestatique/>);*/
+
+    {/*EX7*/}
+    const tableau = ["Rouge", "Vert", "Bleu", "Jaune"];
+    function ListeCouleurs() {
+    return (
+        <ul>
+        {tableau.map((element, index) => (
+            <li key={index} style={{ color: element.toLowerCase() }}>
+            {element}
+            </li>
+        ))}
+        </ul>
+    );
+    }
+    const root7 = ReactDOM.createRoot(document.getElementById("root"));
+    root7.render(<ListeCouleurs />);
+
+  </script>
+</body>
+</html>
